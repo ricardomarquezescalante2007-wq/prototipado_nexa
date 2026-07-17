@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Administrador | Nexa Smile</title>
+
+<style>
+
+:root{
+    --primario:#7B1FA2;
+    --secundario:#DDF8FF;
+    --blanco:#FFFFFF;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    display:flex;
+    min-height:100vh;
+    background:var(--secundario);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:260px;
+    background:white;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+.logo{
+    text-align:center;
+    padding:25px;
+    border-bottom:1px solid #eee;
+}
+
+.logo h2{
+    color:var(--primario);
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+}
+
+.menu a{
+    padding:18px 25px;
+    text-decoration:none;
+    color:#444;
+}
+
+.menu a:hover{
+    background:#f5f5f5;
+    color:var(--primario);
+}
+
+.logout{
+    margin-top:auto;
+    padding:20px;
+}
+
+.logout button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#E53935;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* MAIN */
+
+.main{
+    flex:1;
+    padding:30px;
+}
+
+.header{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+.header h1{
+    color:var(--primario);
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+}
+
+.card h3{
+    color:var(--primario);
+}
+
+.card h2{
+    margin-top:10px;
+}
+
+.section{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.section h2{
+    color:var(--primario);
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:var(--primario);
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+.btn{
+    background:var(--primario);
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:10px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+```
+<div class="logo">
+    <h2>Nexa Smile</h2>
+</div>
+
+<div class="menu">
+
+    <a href="#usuarios">👥 Usuarios</a>
+    <a href="#pacientes">🦷 Pacientes</a>
+    <a href="#odontologos">👨‍⚕️ Odontólogos</a>
+    <a href="#citas">📅 Citas</a>
+    <a href="#pagos">💳 Pagos</a>
+    <a href="#reportes">📊 Reportes</a>
+
+</div>
+
+<div class="logout">
+
+    <button onclick="cerrarSesion()">
+        Cerrar Sesión
+    </button>
+
+</div>
+
+
+</div>
+
+<div class="main">
+
+
+<div class="header">
+
+    <h1 id="bienvenida"></h1>
+
+    <p>
+        Centro de Administración General
+    </p>
+
+</div>
+
+<!-- RESUMEN -->
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Usuarios</h3>
+        <h2>152</h2>
+    </div>
+
+    <div class="card">
+        <h3>Pacientes</h3>
+        <h2>110</h2>
+    </div>
+
+    <div class="card">
+        <h3>Odontólogos</h3>
+        <h2>8</h2>
+    </div>
+
+    <div class="card">
+        <h3>Citas del Mes</h3>
+        <h2>324</h2>
+    </div>
+
+</div>
+
+<!-- USUARIOS -->
+
+<div class="section" id="usuarios">
+
+    <h2>Usuarios</h2>
+
+    <table>
+
+        <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Rol</th>
+        </tr>
+
+        <tr>
+            <td>Jesús Márquez</td>
+            <td>paciente@nexa.com</td>
+            <td>Paciente</td>
+        </tr>
+
+        <tr>
+            <td>Dr. Martínez</td>
+            <td>doctor@nexa.com</td>
+            <td>Odontólogo</td>
+        </tr>
+
+    </table>
+
+</div>
+
+<!-- PACIENTES -->
+
+<div class="section" id="pacientes">
+
+    <h2>Registrar Paciente</h2>
+
+    <input type="text" placeholder="Nombre">
+    <input type="email" placeholder="Correo">
+    <input type="text" placeholder="Teléfono">
+
+    <button class="btn">
+        Guardar Paciente
+    </button>
+
+</div>
+
+<!-- ODONTOLOGOS -->
+
+<div class="section" id="odontologos">
+
+    <h2>Odontólogos</h2>
+
+    <table>
+
+        <tr>
+            <th>Nombre</th>
+            <th>Especialidad</th>
+        </tr>
+
+        <tr>
+            <td>Dr. Martínez</td>
+            <td>Ortodoncia</td>
+        </tr>
+
+        <tr>
+            <td>Dra. López</td>
+            <td>Endodoncia</td>
+        </tr>
+
+    </table>
+
+</div>
+
+<!-- CITAS -->
+
+<div class="section" id="citas">
+
+    <h2>Citas Programadas</h2>
+
+    <table>
+
+        <tr>
+            <th>Paciente</th>
+            <th>Fecha</th>
+            <th>Doctor</th>
+        </tr>
+
+        <tr>
+            <td>Jesús Márquez</td>
+            <td>15/07/2026</td>
+            <td>Dr. Martínez</td>
+        </tr>
+
+    </table>
+
+</div>
+
+<!-- PAGOS -->
+
+<div class="section" id="pagos">
+
+    <h2>Pagos</h2>
+
+    <table>
+
+        <tr>
+            <th>Paciente</th>
+            <th>Monto</th>
+            <th>Estado</th>
+        </tr>
+
+        <tr>
+            <td>Jesús Márquez</td>
+            <td>$1,200 MXN</td>
+            <td>Pagado</td>
+        </tr>
+
+    </table>
+
+</div>
+
+<!-- REPORTES -->
+
+<div class="section" id="reportes">
+
+    <h2>Reporte General</h2>
+
+    <p>Total ingresos del mes:</p>
+
+    <h1 style="color:#7B1FA2;">
+        $85,000 MXN
+    </h1>
+
+</div>
+
+
+</div>
+
+<script>
+
+const usuario =
+JSON.parse(
+localStorage.getItem("usuario")
+);
+
+if(!usuario){
+
+    window.location.href =
+    "login.html";
+
+}
+
+document.getElementById(
+"bienvenida"
+).innerHTML =
+"Bienvenido " + usuario.nombre;
+
+function cerrarSesion(){
+
+    localStorage.removeItem(
+        "usuario"
+    );
+
+    window.location.href =
+    "login.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

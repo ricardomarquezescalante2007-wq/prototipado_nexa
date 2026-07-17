@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Panel Odontólogo | Nexa Smile</title>
+
+<style>
+
+:root{
+    --primario:#7B1FA2;
+    --secundario:#DDF8FF;
+    --blanco:#FFFFFF;
+    --texto:#333;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    display:flex;
+    min-height:100vh;
+    background:var(--secundario);
+}
+
+.sidebar{
+    width:260px;
+    background:white;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 0 15px rgba(0,0,0,.1);
+}
+
+.logo{
+    text-align:center;
+    padding:25px;
+    border-bottom:1px solid #eee;
+}
+
+.logo h2{
+    color:var(--primario);
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+}
+
+.menu a{
+    padding:18px 25px;
+    text-decoration:none;
+    color:#444;
+    transition:.3s;
+}
+
+.menu a:hover{
+    background:#f4f4f4;
+    color:var(--primario);
+}
+
+.logout{
+    margin-top:auto;
+    padding:20px;
+}
+
+.logout button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#E53935;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.main{
+    flex:1;
+    padding:30px;
+}
+
+.header{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+.header h1{
+    color:var(--primario);
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+}
+
+.card h3{
+    color:var(--primario);
+    margin-bottom:10px;
+}
+
+.section{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.section h2{
+    color:var(--primario);
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:var(--primario);
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+textarea{
+    width:100%;
+    height:120px;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+.btn{
+    margin-top:15px;
+    background:var(--primario);
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+@media(max-width:768px){
+
+    body{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+
+<div class="logo">
+    <h2>Nexa Smile</h2>
+</div>
+
+<div class="menu">
+
+    <a href="#agenda">📅 Agenda</a>
+    <a href="#pacientes">👥 Pacientes</a>
+    <a href="#expedientes">📄 Expedientes</a>
+    <a href="#tratamientos">🦷 Tratamientos</a>
+
+</div>
+
+<div class="logout">
+
+    <button onclick="cerrarSesion()">
+        Cerrar Sesión
+    </button>
+
+</div>
+
+
+</div>
+
+<div class="main">
+
+
+<div class="header">
+
+    <h1 id="bienvenida"></h1>
+
+    <p>
+        Gestión clínica y seguimiento de pacientes.
+    </p>
+
+</div>
+
+<div class="cards">
+
+    <div class="card">
+
+        <h3>📅 Citas Hoy</h3>
+
+        <h2>12</h2>
+
+    </div>
+
+    <div class="card">
+
+        <h3>👥 Pacientes</h3>
+
+        <h2>85</h2>
+
+    </div>
+
+    <div class="card">
+
+        <h3>🦷 Tratamientos Activos</h3>
+
+        <h2>27</h2>
+
+    </div>
+
+</div>
+
+<div class="section" id="agenda">
+
+    <h2>Agenda del Día</h2>
+
+    <table>
+
+        <tr>
+            <th>Hora</th>
+            <th>Paciente</th>
+            <th>Procedimiento</th>
+        </tr>
+
+        <tr>
+            <td>09:00 AM</td>
+            <td>Jesús Márquez</td>
+            <td>Limpieza Dental</td>
+        </tr>
+
+        <tr>
+            <td>11:00 AM</td>
+            <td>Ana López</td>
+            <td>Ortodoncia</td>
+        </tr>
+
+    </table>
+
+</div>
+
+<div class="section" id="pacientes">
+
+    <h2>Pacientes Asignados</h2>
+
+    <table>
+
+        <tr>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Estado</th>
+        </tr>
+
+        <tr>
+            <td>Jesús Márquez</td>
+            <td>21</td>
+            <td>Activo</td>
+        </tr>
+
+        <tr>
+            <td>Ana López</td>
+            <td>34</td>
+            <td>Activo</td>
+        </tr>
+
+    </table>
+
+</div>
+
+<div class="section" id="expedientes">
+
+    <h2>Expediente Clínico</h2>
+
+    <p><strong>Paciente:</strong> Jesús Márquez</p>
+
+    <p><strong>Diagnóstico:</strong> Ortodoncia Correctiva</p>
+
+    <p><strong>Observaciones:</strong></p>
+
+    <textarea>
+
+
+Paciente presenta buena evolución.
+Continuar tratamiento mensual. </textarea>
+
+
+    <button class="btn">
+        Guardar Observaciones
+    </button>
+
+</div>
+
+<div class="section" id="tratamientos">
+
+    <h2>Tratamientos Registrados</h2>
+
+    <table>
+
+        <tr>
+            <th>Paciente</th>
+            <th>Tratamiento</th>
+            <th>Fecha</th>
+        </tr>
+
+        <tr>
+            <td>Jesús Márquez</td>
+            <td>Ortodoncia</td>
+            <td>10/06/2026</td>
+        </tr>
+
+        <tr>
+            <td>Ana López</td>
+            <td>Endodoncia</td>
+            <td>12/06/2026</td>
+        </tr>
+
+    </table>
+
+</div>
+
+
+</div>
+
+<script>
+
+const usuario =
+JSON.parse(
+localStorage.getItem("usuario")
+);
+
+if(!usuario){
+
+    window.location.href =
+    "login.html";
+
+}
+
+document.getElementById(
+"bienvenida"
+).innerHTML =
+"Bienvenido " + usuario.nombre;
+
+function cerrarSesion(){
+
+    localStorage.removeItem(
+        "usuario"
+    );
+
+    window.location.href =
+    "login.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

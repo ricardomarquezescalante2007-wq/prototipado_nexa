@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | Nexa Smile</title>
+    <link rel="stylesheet" href="registro.css">
+</head>
+<body>
+
+<div class="contenedor">
+    <div class="logo">
+        <img src="logo_nexa.png" alt="Logo Nexa Smile">
+    </div>
+    <div class="registro">
+        <h1>Crear Cuenta</h1>
+        <p>Únete a Nexa Smile</p>
+        <form id="registroForm" action="http://localhost:5000/registro" method="POST">
+            <div class="dos-columnas">
+                <input type="text" id="nombre" name="nombre" placeholder="Nombre(s)" required>
+                <input type="text" id="apellidos" name="apellidos" placeholder="Apellidos" required>
+            </div>
+            <input type="email" id="correo" name="correo" placeholder="Correo electrónico" required>
+            <input type="tel" id="telefono" name="telefono" placeholder="Teléfono" required>
+            <input type="date" id="fecha" name="fecha" required>
+            <select id="genero" name="genero" required>
+                <option value="">Selecciona tu género</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+                <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+            </select>
+            <input type="password" id="password" name="password" placeholder="Contraseña" required>
+            <input type="password" id="confirmar" name="confirmar" placeholder="Confirmar contraseña" required>
+            <label class="check">
+                <input type="checkbox" id="terminos" name="terminos">
+                Acepto los términos y condiciones.
+            </label>
+            <button type="submit">Registrarme</button>
+        </form>
+        <div id="mensaje"></div>
+        <p class="login">
+            ¿Ya tienes cuenta?
+            <a href="login.html">Iniciar sesión</a>
+        </p>
+    </div>
+</div>
+<script src="registro.js"></script>
+</body>
+</html>

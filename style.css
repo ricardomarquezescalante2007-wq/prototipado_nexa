@@ -1,0 +1,483 @@
+/*=========================================
+    RESET
+=========================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:#DDF8FF;
+    color:#333;
+    overflow-x:hidden;
+
+}
+
+.page{
+
+    width:100%;
+
+}
+
+/*=========================================
+    HERO
+=========================================*/
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:space-evenly;
+
+    align-items:center;
+
+    padding:60px;
+
+    gap:60px;
+
+    background:linear-gradient(135deg,#DDF8FF,#F7FDFF);
+
+}
+
+/*=========================================
+    LOGO
+=========================================*/
+
+.hero-logo{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    animation:aparecerIzquierda 1.2s;
+
+}
+
+.hero-logo img{
+
+    width:100%;
+    max-width:500px;
+
+    transition:.4s;
+
+}
+
+.hero-logo img:hover{
+
+    transform:scale(1.05);
+
+}
+
+/*=========================================
+    LOGIN
+=========================================*/
+.login-container {
+    flex: 1;
+    max-width: 430px;
+    background: #FFF;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 100px 300px rgba(0, 0, 0, .15);
+    animation: aparecerDerecha 1.2s;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo h1 {
+    color: #7B1FA2;
+    font-size: 34px;
+}
+
+.logo p {
+    color: #777;
+    margin-top: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 18px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: .3s;
+    display: block;
+}
+
+input:focus {
+    border-color: #7B1FA2;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 20px;
+    border: none;
+    border-radius: 15px;
+    background: #7B1FA2;
+    color: #FFF;
+    font-size: 19px;
+    cursor: pointer;
+    transition: .3s;
+    display: block;
+}
+
+button:hover {
+    background: #65158A;
+    transform: translateY(-2px);
+}
+
+.links {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.links a {
+    color: #7B1FA2;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+.error {
+    color: red;
+    text-align: center;
+    margin-top: 12px;
+}
+
+/*=========================================
+    SERVICIOS
+=========================================*/
+
+.servicios{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:80px 0;
+
+}
+
+.servicios h2{
+
+    text-align:center;
+
+    color:#7B1FA2;
+
+    font-size:40px;
+
+}
+
+.servicios>p{
+
+    text-align:center;
+
+    color:#666;
+
+    margin:20px auto 60px;
+
+    max-width:700px;
+
+    font-size:18px;
+
+}
+
+/*=========================================
+    FILAS
+=========================================*/
+
+.fila{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:60px;
+
+    margin:90px 0;
+
+}
+
+.fila img{
+
+    width:45%;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.18);
+
+    transition:.4s;
+
+}
+
+.fila img:hover{
+
+    transform:scale(1.03);
+
+}
+
+.texto{
+
+    width:50%;
+
+}
+
+.texto h3{
+
+    color:#7B1FA2;
+
+    font-size:32px;
+
+    margin-bottom:20px;
+
+}
+
+.texto p{
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    color:#555;
+
+}
+
+/*=========================================
+    ALTERNAR
+=========================================*/
+
+.derecha{
+
+    flex-direction:row-reverse;
+
+}
+
+/*=========================================
+    ANIMACIONES SCROLL
+=========================================*/
+
+.oculto{
+
+    opacity:0;
+
+    transform:translateY(80px);
+
+    transition:1s;
+
+}
+
+.mostrar{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/*=========================================
+    FOOTER
+=========================================*/
+
+footer{
+
+    background:#7B1FA2;
+
+    color:white;
+
+    text-align:center;
+
+    padding:40px 20px;
+
+    margin-top:80px;
+
+}
+
+footer h3{
+
+    font-size:30px;
+
+    margin-bottom:15px;
+
+}
+
+footer p{
+
+    margin:8px 0;
+
+}
+
+/*=========================================
+    ANIMACIONES
+=========================================*/
+
+@keyframes aparecerIzquierda{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-120px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+@keyframes aparecerDerecha{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(120px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/*=========================================
+    RESPONSIVE
+=========================================*/
+
+@media(max-width:1000px){
+
+.hero{
+
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:40px 20px;
+
+}
+
+.hero-logo img{
+
+    max-width:300px;
+
+}
+
+.login-container{
+
+    width:100%;
+
+}
+
+.fila{
+
+    flex-direction:column;
+
+    text-align:center;
+
+}
+
+.derecha{
+
+    flex-direction:column;
+
+}
+
+.fila img{
+
+    width:100%;
+
+}
+
+.texto{
+
+    width:100%;
+
+}
+
+.servicios h2{
+
+    font-size:32px;
+
+}
+
+.texto h3{
+
+    font-size:28px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.logo h1{
+
+    font-size:28px;
+
+}
+
+.servicios h2{
+
+    font-size:28px;
+
+}
+
+.texto h3{
+
+    font-size:24px;
+
+}
+
+.texto p{
+
+    font-size:16px;
+
+}
+
+button{
+
+    font-size:16px;
+
+}
+
+}
+
+button{
+
+    corner-end-start-shape: calc(100%);
+}
